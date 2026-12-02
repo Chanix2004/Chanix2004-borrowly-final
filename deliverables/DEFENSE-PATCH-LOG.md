@@ -56,6 +56,20 @@
 
 The verified smoke checks confirmed: health endpoint success; web shell asset success; invalid CSRF rejection; cross-user loan mutation rejected with HTTP 403; admin approval changed an item to reserved; and clean reseeding restored six available items, zero pending loans, zero active loans, and the two seeded demo users.
 
+## Live blue-team exercise evidence
+
+On December 2, 2026, the team performed a safe, authorized self-assessment against `https://borrowly-iljzqtva.manus.space`. The exercise did not test a peer system and did not create or delete borrowing records.
+
+| Exercise | Detection / response | Result |
+| --- | --- | --- |
+| Unauthenticated session and inventory requests | Sanctum rejected both requests | HTTP 401 |
+| Malformed bearer token | Sanctum rejected the request | HTTP 401 |
+| Student attempted admin summary access | Admin middleware denied the request | HTTP 403 |
+| Six failed logins for a nonexistent test identity | Rate limiter blocked the sixth attempt | Attempts 1–5: HTTP 401; attempt 6: HTTP 429 `RATE_LIMITED` |
+| Seeded student login after the test | Valid authentication remained available | HTTP 200 |
+
+The corresponding raw response summaries are recorded in the VAPT report under `LIVE-01` through `LIVE-06`. No credentials or bearer tokens were included in the evidence.
+
 ## Peer-test intake
 
 During the authorized peer testing window, append each detected attack to the VAPT report and add a matching line below with the observed log event, affected route, patch commit, and retest result. Do not copy this local evidence as a peer vulnerability finding.

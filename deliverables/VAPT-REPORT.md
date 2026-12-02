@@ -27,6 +27,19 @@ The local verification below confirmed that missing CSRF tokens are rejected, st
 | LOC-06 | Login throttling | Medium | Implemented | Five failed attempts for the same IP/email key trigger HTTP 429. |
 | LOC-07 | Suspicious-event logging | Medium | Implemented | Failed logins, forbidden access, CSRF failures, and rejected uploads are written to the audit log. |
 
+## Authorized self-assessment exercise
+
+On December 2, 2026, a non-destructive security exercise was run against the Borrowly staging URL, `https://borrowly-iljzqtva.manus.space`. This is blue-team evidence from the project’s own system, not a claim about a peer group or an unauthorized target. No loans were created, no records were deleted, and no destructive or denial-of-service activity was used.
+
+| Test ID | Simulated attack | Observed result | Defense evidence |
+| --- | --- | --- | --- |
+| LIVE-01 | Request `/api/auth/session` without authentication | HTTP 401 `Unauthenticated.` | Sanctum protected route rejected the request. |
+| LIVE-02 | Request `/api/items` without authentication | HTTP 401 `Unauthenticated.` | Sanctum protected route rejected the request. |
+| LIVE-03 | Request `/api/items` with a malformed bearer token | HTTP 401 `Unauthenticated.` | Invalid token did not grant access. |
+| LIVE-04 | Standard student requests `/api/admin/summary` | HTTP 403 `Administrator access is required.` | Admin middleware blocked privilege escalation. |
+| LIVE-05 | Six failed logins for a nonexistent test identity | Attempts 1–5 returned HTTP 401; attempt 6 returned HTTP 429 `RATE_LIMITED` | Login throttling activated without affecting the seeded account. |
+| LIVE-06 | Login with the seeded student account after the throttle test | HTTP 200 | Normal authentication remained available. |
+
 ## Peer-group finding template
 
 Copy this block once per verified peer finding. Replace every placeholder before submitting.
