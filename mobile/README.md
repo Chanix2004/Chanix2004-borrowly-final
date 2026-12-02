@@ -10,4 +10,4 @@ The app stores the bearer token returned by `POST /api/auth/login` in AsyncStora
 
 ## Shared endpoints
 
-The app uses `POST /api/auth/login`, `GET /api/auth/session`, `GET /api/items`, `GET /api/loans`, `POST /api/loans`, `PATCH /api/loans/:loanId/status`, and `POST /api/auth/logout`. Token-authenticated requests send `Authorization: Bearer <token>` and therefore do not rely on browser cookies or CSRF state.
+The app uses `POST /api/auth/login`, `GET /api/auth/session`, `GET /api/items`, `GET /api/loans`, `POST /api/loans`, `PATCH /api/loans/:loanId/status`, and `POST /api/auth/logout`. Admin inventory management uses `/api/admin/items`. Loan payloads use Laravel’s `item_id` and `due_date` names. Token-authenticated requests send `Authorization: Bearer <token>` and therefore do not rely on browser cookies or CSRF state.

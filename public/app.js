@@ -144,9 +144,9 @@ function renderItems() {
   items.forEach((item) => {
     const card = document.importNode($('#item-card-template').content, true);
     const visual = $('.item-card-visual', card);
-    if (item.imageUrl) {
+    if (item.imageUrl || item.image_url) {
       visual.classList.add('has-image');
-      visual.style.backgroundImage = `url('${item.imageUrl}')`;
+      visual.style.backgroundImage = `url('${item.imageUrl || item.image_url}')`;
     }
     $('.item-badge', card).textContent = item.category;
     $('.availability-badge', card).textContent = item.available ? 'Available' : 'Reserved';
@@ -264,7 +264,7 @@ async function updateUserRole(userId, role) {
 async function deleteItem(itemId) {
   if (!window.confirm('Delete this inventory item?')) return;
   try {
-    await api(`/api/items/${itemId}`, { method: 'DELETE' });
+    await api(`/api/admin/items/${itemId}`, { method: 'DELETE' });
     toast('Item removed from the shelf.');
     await loadDashboard();
   } catch (error) { toast(error.message, 'error'); }
@@ -297,7 +297,7 @@ async function handleBorrow(event) {
   setFormError('borrow-error', '');
   const form = new FormData(event.currentTarget);
   try {
-    await api('/api/loans', { method: 'POST', body: { itemId: form.get('itemId'), dueDate: form.get('dueDate'), notes: form.get('notes') } });
+    await api('/api/loans', { method: 'POST', body: { item_id: form.get('itemId'), due_date: form.get('dueDate'), notes: form.get('notes') } });
     $('#borrow-dialog').close();
     toast('Request sent. An admin will review it shortly.');
     await loadDashboard();
@@ -311,10 +311,10 @@ async function handleItem(event) {
   const form = new FormData(event.currentTarget);
   try {
     if (state.editingItem) {
-      await api(`/api/items/${state.editingItem.id}`, { method: 'PATCH', body: { name: form.get('name'), category: form.get('category'), condition: form.get('condition'), location: form.get('location'), description: form.get('description') } });
+      await api(`/api/admin/items/${state.editingItem.id}`, { method: 'PATCH', body: { name: form.get('name'), category: form.get('category'), condition: form.get('condition'), location: form.get('location'), description: form.get('description') } });
       toast('Inventory item updated.');
     } else {
-      await api('/api/items', { method: 'POST', body: form });
+      await api('/api/admin/items', { method: 'POST', body: form });
       toast('New item added to the shelf.');
     }
     $('#item-dialog').close();

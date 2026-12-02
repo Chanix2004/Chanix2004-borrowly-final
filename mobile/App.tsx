@@ -59,7 +59,7 @@ export default function App() {
   async function requestItem(item: Item) {
     setBusy(true); setError('');
     try {
-      await apiFetch('/api/loans', { method: 'POST', body: JSON.stringify({ itemId: item.id, dueDate: new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10), notes: 'Requested from the Borrowly mobile app.' }) });
+      await apiFetch('/api/loans', { method: 'POST', body: JSON.stringify({ item_id: item.id, due_date: new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10), notes: 'Requested from the Borrowly mobile app.' }) });
       Alert.alert('Request sent', `${item.name} is now waiting for desk approval.`);
       await loadData();
     } catch (err) { setError((err as Error).message); }
