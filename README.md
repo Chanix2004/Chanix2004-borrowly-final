@@ -61,6 +61,10 @@ For Laravel, create migrations for `users`, `items`, `loans`, and `audit_events`
 
 For the VAPT report, safe proof-of-concept scenarios include accessing another user's loan by changing `loanId`, sending a write without the CSRF header, uploading a non-image file, sending an oversized field, testing login throttling, and verifying that standard users receive `403` on admin endpoints. Do not delete data or perform denial-of-service testing against a peer target.
 
+## Submission deliverables
+
+The assignment-ready artifacts are collected in [`deliverables/`](./deliverables/): [deliverables overview](./deliverables/DELIVERABLES.md), [VAPT report](./deliverables/VAPT-REPORT.md), [defense and patch log](./deliverables/DEFENSE-PATCH-LOG.md), and [API documentation](./deliverables/API-DOCUMENTATION.md). The VAPT report intentionally separates verified local evidence from the peer-group findings your team must capture during the authorized testing window.
+
 ## Project map
 
 `server.js` contains the API and security controls. `public/` contains the responsive Borrowly UI. `data/store.json` is created on first run and is intentionally ignored from Git. `mobile/` is the Expo client. `plan.md` records the design and implementation decisions, while `TODO.md` preserves the assignment acceptance clauses.
