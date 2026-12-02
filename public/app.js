@@ -11,6 +11,7 @@ const state = {
   filters: { search: '', availability: 'all', category: '' },
   editingItem: null
 };
+let bootTimer = null;
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -108,8 +109,19 @@ async function loadSession() {
 }
 
 function finishBoot() {
+  if (bootTimer) {
+    window.clearTimeout(bootTimer);
+    bootTimer = null;
+  }
   document.documentElement.classList.remove('booting');
   $('#boot-screen')?.remove();
+}
+
+function startBootGuard() {
+  bootTimer = window.setTimeout(() => {
+    if (!state.user) showAuth();
+    finishBoot();
+  }, 10000);
 }
 
 async function loadDashboard() {
@@ -366,4 +378,4 @@ function bindEvents() {
   $$('dialog').forEach((dialog) => dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); }));
 }
 
-document.addEventListener('DOMContentLoaded', () => { bindEvents(); loadSession(); });
+document.addEventListener('DOMContentLoaded', () => { bindEvents(); startBootGuard(); loadSession(); });
