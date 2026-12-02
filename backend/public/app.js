@@ -77,10 +77,18 @@ function showApp() {
 }
 
 async function loadSession() {
-  if (!state.token) return showAuth();
+  if (!state.token) {
+    showAuth();
+    finishBoot();
+    return;
+  }
   try {
     const data = await api('/api/auth/session');
-    if (!data.authenticated) return showAuth();
+    if (!data.authenticated) {
+      showAuth();
+      finishBoot();
+      return;
+    }
     state.user = data.user;
     state.csrf = data.csrf;
     showApp();
@@ -89,11 +97,19 @@ async function loadSession() {
     if (error.status === 401) {
       state.token = null;
       window.localStorage.removeItem(TOKEN_KEY);
-      return showAuth();
+      showAuth();
+      finishBoot();
+      return;
     }
     showAuth();
     toast(error.message, 'error');
+    finishBoot();
   }
+}
+
+function finishBoot() {
+  document.documentElement.classList.remove('booting');
+  $('#boot-screen')?.remove();
 }
 
 async function loadDashboard() {

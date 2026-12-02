@@ -33,6 +33,13 @@ button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 .hidden { display: none !important; }
+html.booting #auth-screen, html.booting #app-shell { visibility: hidden; }
+.boot-screen { align-items: center; background: var(--ink); display: none; flex-direction: column; gap: .85rem; inset: 0; justify-content: center; position: fixed; z-index: 30; }
+html.booting .boot-screen { display: flex; }
+.boot-mark { animation: boot-pulse 1.2s ease-in-out infinite; }
+.boot-mark .brand-mark { height: 40px; width: 40px; }
+.boot-screen p { color: var(--muted); font-size: .72rem; letter-spacing: .08em; }
+@keyframes boot-pulse { 0%, 100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1); } }
 
 h1, h2, h3, h4, p { margin: 0; }
 h1, h2, h3, h4 { letter-spacing: -0.045em; }

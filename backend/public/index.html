@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="booting">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,6 +9,10 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <div id="boot-screen" class="boot-screen" role="status" aria-live="polite">
+      <div class="boot-mark"><span class="brand-mark"><i></i><i></i></span></div>
+      <p>Opening your shelf…</p>
+    </div>
     <div id="toast-region" class="toast-region" aria-live="polite"></div>
 
     <section id="auth-screen" class="auth-screen">
