@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'http://localhost:3000';
+export const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'https://borrowly-iljzqtva.manus.space';
 const TOKEN_KEY = 'borrowly_token';
 
 type ApiError = Error & { fields?: Record<string, string>; code?: string; status?: number };
@@ -42,6 +42,6 @@ export async function signOut() {
   try { await apiFetch('/api/auth/logout', { method: 'POST' }); } finally { await storeToken(null); }
 }
 
-export type User = { id: string; name: string; email: string; role: 'admin' | 'user' };
-export type Item = { id: string; name: string; category: string; description: string; condition: string; location: string; available: boolean; imageUrl?: string };
-export type Loan = { id: string; status: string; requestedAt: string; dueDate?: string | null; notes?: string; item?: Pick<Item, 'id' | 'name' | 'category' | 'location'> };
+export type User = { id: number | string; name: string; email: string; role: 'admin' | 'user' };
+export type Item = { id: number | string; name: string; category: string; description: string; condition: string; location: string; available: boolean; image_url?: string | null };
+export type Loan = { id: number | string; status: string; created_at?: string; due_date?: string | null; notes?: string | null; item?: Pick<Item, 'id' | 'name' | 'category' | 'location'> };

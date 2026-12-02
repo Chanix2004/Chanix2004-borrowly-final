@@ -4,7 +4,7 @@ This folder contains the React Native / Expo companion for the shared Borrowly s
 
 ## Setup
 
-From the `mobile/` directory, install dependencies with `pnpm install` or `npm install`. Set `EXPO_PUBLIC_API_BASE_URL` to the reachable root API URL, then run `npx expo start`. Use Expo Go on a device connected to the same network or the managed Expo preview.
+From the `mobile/` directory, install dependencies with `pnpm install` or `npm install`. The app defaults to the public Laravel staging API at `https://borrowly-iljzqtva.manus.space`; override it with `EXPO_PUBLIC_API_BASE_URL` when using another backend, then run `npx expo start`. Use Expo Go on a device with internet access or the managed Expo preview.
 
 The app stores the bearer token returned by `POST /api/auth/login` in AsyncStorage. It includes loading states, pull-to-refresh, search, request creation, return actions, and visible server error feedback.
 
