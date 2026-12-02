@@ -93,16 +93,17 @@ async function loadSession() {
     state.user = data.user;
     state.csrf = data.csrf;
     showApp();
+    finishBoot();
     await loadDashboard();
   } catch (error) {
-    if (error.status === 401) {
+    if (error.status === 401 && !state.user) {
       state.token = null;
       window.localStorage.removeItem(TOKEN_KEY);
       showAuth();
       finishBoot();
       return;
     }
-    showAuth();
+    if (!state.user) showAuth();
     toast(error.message, 'error');
     finishBoot();
   }
