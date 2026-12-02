@@ -34,7 +34,7 @@ php artisan serve
 
 The Laravel API is then available at `http://127.0.0.1:8000`. The browser UI is already copied into `backend/public`, so `/` serves Borrowly and `/api/health` is the readiness endpoint.
 
-For a container deployment, use `backend/Dockerfile`; provide a persistent `APP_KEY`, set `APP_ENV=production`, set `APP_DEBUG=false`, and provide the database/storage configuration required by the host.
+For a container deployment from inside `backend/`, use `backend/Dockerfile`. Manus-managed public staging uses the repository-root `Dockerfile.laravel`, which builds the same backend from the monorepo root. Provide a persistent `APP_KEY`, set `APP_ENV=production`, set `APP_DEBUG=false`, and provide the database/storage configuration required by the host.
 
 ## Seeded accounts
 
