@@ -1,7 +1,8 @@
+const TOKEN_KEY = 'borrowly_token';
 const state = {
   user: null,
   csrf: null,
-  token: null,
+  token: window.localStorage.getItem(TOKEN_KEY),
   view: 'explore',
   items: [],
   loans: [],
@@ -83,6 +84,11 @@ async function loadSession() {
     showApp();
     await loadDashboard();
   } catch (error) {
+    if (error.status === 401) {
+      state.token = null;
+      window.localStorage.removeItem(TOKEN_KEY);
+      return showAuth();
+    }
     showAuth();
     toast(error.message, 'error');
   }
@@ -276,7 +282,7 @@ async function handleLogin(event) {
   const form = new FormData(event.currentTarget);
   try {
     const data = await api('/api/auth/login', { method: 'POST', body: { email: form.get('email'), password: form.get('password') } });
-    state.user = data.user; state.csrf = data.csrf; state.token = data.token;
+    state.user = data.user; state.csrf = data.csrf; state.token = data.token; window.localStorage.setItem(TOKEN_KEY, data.token);
     showApp(); await loadDashboard(); toast(`Welcome back, ${state.user.name.split(' ')[0]}.`);
   } catch (error) { setFormError('login-error', error.message); }
 }
@@ -287,7 +293,7 @@ async function handleRegister(event) {
   const form = new FormData(event.currentTarget);
   try {
     const data = await api('/api/auth/register', { method: 'POST', body: { name: form.get('name'), email: form.get('email'), password: form.get('password') } });
-    state.user = data.user; state.csrf = data.csrf; state.token = data.token;
+    state.user = data.user; state.csrf = data.csrf; state.token = data.token; window.localStorage.setItem(TOKEN_KEY, data.token);
     showApp(); await loadDashboard(); toast('Account created. Your shelf is ready.');
   } catch (error) { setFormError('register-error', error.message); }
 }
@@ -329,7 +335,7 @@ function bindEvents() {
   $('#fill-demo').addEventListener('click', () => { showAuth('login'); $('#login-form [name="email"]').value = 'student@borrowly.local'; $('#login-form [name="password"]').value = 'Student123!'; });
   $('#logout-button').addEventListener('click', async () => {
     try { await api('/api/auth/logout', { method: 'POST' }); } catch (error) { toast(error.message, 'error'); }
-    state.user = null; state.csrf = null; state.token = null; showAuth('login');
+    state.user = null; state.csrf = null; state.token = null; window.localStorage.removeItem(TOKEN_KEY); showAuth('login');
   });
   $$('.nav-link, [data-view="explore"], [data-view="loans"], [data-view="admin"]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
   $('#search-input').addEventListener('input', (event) => { state.filters.search = event.target.value; renderItems(); });
