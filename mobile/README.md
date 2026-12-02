@@ -1,0 +1,13 @@
+# Borrowly Mobile
+
+This folder contains the React Native / Expo companion for the shared Borrowly system. It consumes the same API served by the root project rather than creating a second backend.
+
+## Setup
+
+From the `mobile/` directory, install dependencies with `pnpm install` or `npm install`. Set `EXPO_PUBLIC_API_BASE_URL` to the reachable root API URL, then run `npx expo start`. Use Expo Go on a device connected to the same network or the managed Expo preview.
+
+The app stores the bearer token returned by `POST /api/auth/login` in AsyncStorage. It includes loading states, pull-to-refresh, search, request creation, return actions, and visible server error feedback.
+
+## Shared endpoints
+
+The app uses `POST /api/auth/login`, `GET /api/auth/session`, `GET /api/items`, `GET /api/loans`, `POST /api/loans`, `PATCH /api/loans/:loanId/status`, and `POST /api/auth/logout`. Token-authenticated requests send `Authorization: Bearer <token>` and therefore do not rely on browser cookies or CSRF state.

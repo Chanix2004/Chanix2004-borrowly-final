@@ -1,0 +1,20 @@
+{
+  "name": "borrowly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Borrowly campus borrowing system",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js",
+    "test": "node --test",
+    "build": "node -e \"require('fs').mkdirSync('dist',{recursive:true}); require('fs').cpSync('public','dist/public',{recursive:true}); require('fs').copyFileSync('server.js','dist/server.js')\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2"
+  }
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="description" content="Borrowly campus borrowing system" />
+    <title>Borrowly — Campus Borrowing System</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-card art-card-one"><span>AV</span><strong>Projector</strong><small>Bay 02 · available</small></div>
+        <div class="art-card art-card-two"><span>MD</span><strong>Field kit</strong><small>Media Lab · reserved</small></div>
+        <div class="art-caption">A better shelf for shared campus gear.</div>
+      </div>
+      <div class="auth-panel">
+        <a class="brand brand-auth" href="/" aria-label="Borrowly home"><span class="brand-mark"><i></i><i></i></span><span>borrowly</span></a>
+        <div class="eyebrow">Campus equipment desk</div>
+        <h1>Find the thing<br /><em>your project needs.</em></h1>
+        <p class="auth-intro">Borrow cameras, projectors, recorders, and workshop tools with a clear request trail from shelf to return.</p>
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Account actions">
+            <button class="auth-tab active" data-auth-mode="login" role="tab">Sign in</button>
+            <button class="auth-tab" data-auth-mode="register" role="tab">Create account</button>
+          </div>
+          <form id="login-form" class="auth-form">
+            <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@campus.edu" required /></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="••••••••" required /></label>
+            <div class="form-error" id="login-error" role="alert"></div>
+            <button class="button button-primary button-wide" type="submit">Open my shelf <span>↗</span></button>
+          </form>
+          <form id="register-form" class="auth-form hidden">
+            <label>Full name<input name="name" type="text" autocomplete="name" placeholder="Alex Rivera" required /></label>
+            <label>Campus email<input name="email" type="email" autocomplete="email" placeholder="you@campus.edu" required /></label>
+            <label>Password<input name="password" type="password" autocomplete="new-password" placeholder="8+ characters" required minlength="8" /></label>
+            <div class="form-error" id="register-error" role="alert"></div>
+            <button class="button button-primary button-wide" type="submit">Create my account <span>↗</span></button>
+          </form>
+          <div class="demo-note"><span class="status-dot status-dot-lime"></span><div><strong>Try the demo</strong><small>student@borrowly.local · Student123!</small></div><button id="fill-demo" class="text-button">Fill</button></div>
+        </div>
+        <p class="auth-footnote">Borrowly is a class project prototype. Access is limited to your campus team.</p>
+      </div>
+    </section>
+
+    <div id="app-shell" class="app-shell hidden">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Borrowly dashboard"><span class="brand-mark"><i></i><i></i></span><span>borrowly</span></a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button class="nav-link active" data-view="explore">Explore <span class="nav-count" id="nav-item-count">0</span></button>
+          <button class="nav-link" data-view="loans">My shelf <span class="nav-count" id="nav-loan-count">0</span></button>
+          <button class="nav-link admin-only hidden" data-view="admin">Workbench <span class="nav-count nav-count-alert" id="nav-pending-count">0</span></button>
+        </nav>
+        <div class="profile-menu">
+          <div class="profile-avatar" id="profile-avatar">AR</div>
+          <div class="profile-copy"><strong id="profile-name">Alex Rivera</strong><small id="profile-role">Standard user</small></div>
+          <button id="logout-button" class="icon-button" title="Sign out" aria-label="Sign out">↪</button>
+        </div>
+      </header>
+
+      <main class="page-wrap">
+        <section class="hero-row">
+          <div>
+            <div class="eyebrow" id="greeting-eyebrow">Wednesday, December 2</div>
+            <h2 id="page-title">The shared shelf, <em>opened up.</em></h2>
+            <p id="page-subtitle">Find what you need, make a clean request, and keep the next person in mind.</p>
+          </div>
+          <div class="hero-stats" id="hero-stats">
+            <div class="mini-stat"><span class="stat-label">Available today</span><strong id="stat-available">—</strong><small>items ready to go</small></div>
+            <div class="mini-stat"><span class="stat-label">My active loans</span><strong id="stat-active">—</strong><small>requests in motion</small></div>
+          </div>
+        </section>
+
+        <section id="explore-view" class="view-panel">
+          <div class="toolbar">
+            <div class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search gear, category, or shelf location" /></div>
+            <div class="filter-pills" role="group" aria-label="Catalog filters">
+              <button class="filter-pill active" data-availability="all">All gear</button>
+              <button class="filter-pill" data-availability="available">Available</button>
+              <button class="filter-pill" data-availability="reserved">Reserved</button>
+            </div>
+            <select id="category-filter" class="select-control" aria-label="Filter by category"><option value="">Every category</option></select>
+          </div>
+          <div class="section-heading"><div><span class="eyebrow">Inventory / <span id="catalog-result-label">all gear</span></span><h3>Pick a starting point</h3></div><span class="result-count" id="result-count">0 items</span></div>
+          <div id="item-grid" class="item-grid"></div>
+          <div id="empty-items" class="empty-state hidden"><div class="empty-icon">⌁</div><h3>Nothing on this shelf</h3><p>Try a broader search or clear the filters.</p></div>
+        </section>
+
+        <section id="loans-view" class="view-panel hidden">
+          <div class="section-heading section-heading-lined"><div><span class="eyebrow">My shelf / request history</span><h3>Keep your handoffs clear</h3></div><span class="result-count" id="loan-result-count">0 records</span></div>
+          <div id="loan-list" class="loan-list"></div>
+          <div id="empty-loans" class="empty-state hidden"><div class="empty-icon">□</div><h3>Your shelf is clear</h3><p>Make a request from Explore when you find something useful.</p><button class="button button-secondary" data-view="explore">Browse inventory</button></div>
+        </section>
+
+        <section id="admin-view" class="view-panel hidden admin-view">
+          <div class="section-heading section-heading-lined"><div><span class="eyebrow">Admin / control room</span><h3>Make the next handoff easier</h3></div><button class="button button-primary" id="open-item-dialog">+ Add inventory</button></div>
+          <div class="admin-summary" id="admin-summary"></div>
+          <div class="admin-columns">
+            <div class="admin-card admin-card-wide"><div class="card-heading"><div><span class="eyebrow">Queue</span><h4>Requests needing a decision</h4></div><span class="tag tag-amber" id="queue-count">0 pending</span></div><div id="admin-loans" class="admin-loan-list"></div></div>
+            <div class="admin-card"><div class="card-heading"><div><span class="eyebrow">People</span><h4>Role directory</h4></div><span class="tag tag-soft" id="user-count">0 users</span></div><div id="admin-users" class="user-list"></div></div>
+          </div>
+          <div class="admin-card"><div class="card-heading"><div><span class="eyebrow">Security / latest events</span><h4>Defense log</h4></div><span class="tag tag-lime">live audit</span></div><div id="audit-list" class="audit-list"></div></div>
+          <div class="admin-card"><div class="card-heading"><div><span class="eyebrow">Inventory / edit shelf</span><h4>All equipment</h4></div><span class="tag tag-soft" id="inventory-count">0 items</span></div><div id="inventory-table" class="inventory-table"></div></div>
+        </section>
+      </main>
+
+      <aside class="shelf-rail" aria-label="My shelf summary">
+        <div class="shelf-rail-inner">
+          <div class="rail-topline"><span class="eyebrow">Your shelf</span><span class="status-dot status-dot-lime"></span></div>
+          <div class="rail-profile"><div class="rail-avatar" id="rail-avatar">AR</div><div><strong id="rail-name">Alex Rivera</strong><small id="rail-email">student@borrowly.local</small></div></div>
+          <div class="rail-divider"></div>
+          <div class="rail-metric"><span>In motion</span><strong id="rail-active">0</strong></div>
+          <div class="rail-metric"><span>Pending review</span><strong id="rail-pending">0</strong></div>
+          <div class="rail-divider"></div>
+          <div class="rail-quote">“Good borrowing is a promise to the next person.”<small>Borrowly desk note · 02</small></div>
+          <button class="rail-action" data-view="loans">See my requests <span>↗</span></button>
+        </div>
+      </aside>
+    </div>
+
+    <dialog id="borrow-dialog" class="modal-dialog">
+      <form id="borrow-form" method="dialog" class="modal-card">
+        <button type="button" class="modal-close" data-close-dialog="borrow-dialog" aria-label="Close">×</button>
+        <span class="eyebrow">New request</span><h3 id="borrow-item-name">Request this item</h3><p class="modal-copy">An admin will review your request. Add a due date so the handoff stays predictable.</p>
+        <input type="hidden" name="itemId" />
+        <label>Return by<input name="dueDate" type="date" /></label>
+        <label>Note for the desk <span class="optional">optional</span><textarea name="notes" rows="3" placeholder="What are you using it for?"></textarea></label>
+        <div class="form-error" id="borrow-error" role="alert"></div>
+        <div class="modal-actions"><button type="button" class="button button-secondary" data-close-dialog="borrow-dialog">Not yet</button><button type="submit" class="button button-primary">Send request <span>↗</span></button></div>
+      </form>
+    </dialog>
+
+    <dialog id="item-dialog" class="modal-dialog">
+      <form id="item-form" method="dialog" enctype="multipart/form-data" class="modal-card modal-card-wide">
+        <button type="button" class="modal-close" data-close-dialog="item-dialog" aria-label="Close">×</button>
+        <span class="eyebrow">Inventory / new item</span><h3>Add something useful</h3><p class="modal-copy">Keep the catalog human: a clear description and a real shelf location help people return things well.</p>
+        <div class="form-grid"><label>Item name<input name="name" type="text" required placeholder="e.g. Fujifilm X-T30" /></label><label>Category<select name="category"><option>Media</option><option>Audio</option><option>Presentation</option><option>Workshop</option><option>Computing</option><option>Other</option></select></label><label>Condition<select name="condition"><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs repair</option></select></label><label>Storage location<input name="location" type="text" required placeholder="Media Lab · Shelf D" /></label></div>
+        <label>Description<textarea name="description" rows="3" required placeholder="What is included and what is it best for?"></textarea></label>
+        <label class="upload-field"><span>Cover image <span class="optional">optional · JPG, PNG, or WEBP up to 5MB</span></span><input name="cover" type="file" accept="image/jpeg,image/png,image/webp" /><span class="upload-hint">Drop a clear photo of the item or choose a file.</span></label>
+        <div class="form-error" id="item-error" role="alert"></div>
+        <div class="modal-actions"><button type="button" class="button button-secondary" data-close-dialog="item-dialog">Cancel</button><button type="submit" class="button button-primary">Add to shelf <span>↗</span></button></div>
+      </form>
+    </dialog>
+
+    <template id="item-card-template"><article class="item-card"><div class="item-card-visual"><span class="item-badge"></span><span class="availability-badge"></span><div class="item-glyph"></div></div><div class="item-card-body"><div class="item-meta"><span class="item-category"></span><span class="item-location"></span></div><h4 class="item-name"></h4><p class="item-description"></p><div class="item-card-footer"><span class="item-condition"></span><button class="button button-small request-button">Request <span>↗</span></button></div></div></article></template>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
