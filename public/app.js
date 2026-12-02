@@ -31,6 +31,7 @@ function toast(message, type = 'success') {
 
 async function api(path, options = {}) {
   const headers = { ...(options.headers || {}) };
+  headers.Accept = 'application/json';
   const isForm = options.body instanceof FormData;
   if (!isForm && options.body && typeof options.body !== 'string') {
     headers['Content-Type'] = 'application/json';
@@ -76,6 +77,7 @@ function showApp() {
 }
 
 async function loadSession() {
+  if (!state.token) return showAuth();
   try {
     const data = await api('/api/auth/session');
     if (!data.authenticated) return showAuth();
