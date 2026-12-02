@@ -9,9 +9,9 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 COPY composer.json composer.lock ./
+COPY . .
 RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
-COPY . .
 RUN mkdir -p database storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && touch database/database.sqlite \
     && chmod -R ug+rwX storage bootstrap/cache database
